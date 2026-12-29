@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111518">
+<title>NEON HARBOR — Open City</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+<div id="hud">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">N</span><div><b>NEON HARBOR</b><small>METRO COUNTY · 08:42 PM</small></div></div>
+    <div class="wanted"><span class="wanted-label">WANTED</span><span id="stars">☆ ☆ ☆ ☆ ☆</span></div>
+    <div class="weather"><span class="weather-dot"></span><span id="weatherText">CLEAR SKIES</span><span class="divider"></span><span id="clock">20:42</span></div>
+  </header>
+  <div class="mission-card" id="missionCard">
+    <div class="mission-kicker"><i></i> CURRENT OBJECTIVE <span id="missionTimer">02:00</span></div>
+    <div class="mission-title" id="missionTitle">HOT PROPERTY</div>
+    <div class="mission-copy" id="missionCopy">Steal the sports car at the docks and deliver it to the garage.</div>
+    <div class="mission-progress"><span id="missionProgress"></span></div>
+    <div class="mission-foot"><span id="missionStatus">● &nbsp;GO TO THE DOCKS</span><span class="gps">GPS ACTIVE</span></div>
+  </div>
+  <div class="right-stack">
+    <div class="cash-card"><span class="cash-icon">$</span><div><small>CASH</small><b id="cash">$ 2,450</b></div></div>
+    <div class="weapon-card"><div class="weapon-icon" id="weaponIcon">⌁</div><div><small>WEAPON · <span id="weaponName">UNARMED</span></small><b id="ammo">∞</b></div><span class="weapon-key">1 / 2</span></div>
+  </div>
+  <div class="bottom-left">
+    <div class="map-frame"><div id="minimap"><canvas id="mapCanvas" width="190" height="190"></canvas><div class="map-crosshair">+</div><div class="map-tag">N</div></div></div>
+    <div class="map-caption"><span class="gps-dot"></span> <span id="districtName">OLD TOWN</span><span class="map-coords">34° 02′ N</span></div>
+  </div>
+  <div class="status-bars">
+    <div class="stat-row"><span class="stat-icon heart">♥</span><div class="bar-track"><i id="healthFill" class="health-fill"></i></div><span class="stat-num" id="healthValue">100</span></div>
+    <div class="stat-row"><span class="stat-icon armor">⬟</span><div class="bar-track"><i id="armorFill" class="armor-fill"></i></div><span class="stat-num" id="armorValue">50</span></div>
+  </div>
+  <div class="vehicle-hud hidden" id="vehicleHud"><div class="speed-number" id="speed">000</div><div class="speed-meta"><span>KM/H</span><b id="gear">N</b></div><div class="vehicle-name" id="vehicleName">VORTEX GT</div><div class="vehicle-condition"><span id="vehicleCondition"></span></div></div>
+  <div class="interaction hidden" id="interaction"><span class="keycap">E</span><span id="interactionText">ENTER VEHICLE</span></div>
+  <div class="toast" id="toast"></div>
+  <div class="crosshair hidden" id="crosshair"><i></i></div>
+  <div class="controls-hint" id="controlsHint"><span>WASD</span> MOVE <b>·</b> <span>SHIFT</span> SPRINT <b>·</b> <span>SPACE</span> JUMP <b>·</b> <span>E</span> INTERACT</div>
+  <div class="intro" id="intro">
+    <div class="intro-panel">
+      <div class="intro-eyebrow"><span></span> A CITY THAT NEVER SLEEPS</div>
+      <h1>NEON<br><em>HARBOR</em></h1>
+      <p>Make your mark on the coast.</p>
+      <button id="startButton">ENTER THE CITY <span>↗</span></button>
+      <div class="intro-footer"><span>OPEN WORLD · ACTION PROTOTYPE</span><span>VER. 01.04</span></div>
+    </div>
+  </div>
+  <div class="pause hidden" id="pause"><div class="pause-box"><small>NEON HARBOR</small><h2>PAUSED</h2><p>Take a breath. The city will wait.</p><button id="resumeButton">BACK TO THE CITY</button><div class="pause-keys">ESC TO RESUME</div></div></div>
+  <div class="mission-result hidden" id="missionResult"><div class="result-box"><div class="result-mark">✦</div><small id="resultEyebrow">JOB COMPLETE</small><h2 id="resultTitle">CLEAN GETAWAY</h2><p id="resultCopy">The city is yours. For now.</p><button id="resultButton">CONTINUE <span>↗</span></button></div></div>
+  <div class="damage-flash" id="damageFlash"></div>
+</div>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
